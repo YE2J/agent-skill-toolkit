@@ -1,0 +1,93 @@
+# NOTICE
+
+本仓（agent-skill-toolkit）的技能内容以独立编写为主，**四个例外**逐项列明如下。
+每个例外都保留上游的原始版权与许可条款原文，并给出逐文件相似度实测值。
+
+---
+
+## 例外 1：基于 Hermes 官方 optional skill 大幅扩展
+
+### `skills/software-development/hermes-agent-skill-authoring/`
+
+- 上游：Hermes Agent 官方 optional skill `hermes-agent-skill-authoring`
+  (MIT License, Copyright (c) 2025 Nous Research)
+- 原始版权与许可条款：**`skills/software-development/hermes-agent-skill-authoring/LICENSE.upstream`**
+- 本仓版本：官方通用写作规范 + 新增「写入审批闸」「待批队列排程」「批量执行器」
+  「超大 body 手术」等章节与 3 个配套脚本
+- 逐文件相似度：SKILL.md 与上游 `difflib.SequenceMatcher` = **0.066**（几乎完全重写）；
+  其余 10 个文件为本地独有
+
+### `skills/research/llm-wiki/`
+
+- 上游：Hermes Agent 官方 optional skill `llm-wiki`
+  (MIT License, Copyright (c) 2025 Nous Research)
+- 原始版权与许可条款：**`skills/research/llm-wiki/LICENSE.upstream`**
+- 原始思路来源：Andrej Karpathy 的 LLM Wiki pattern
+  (gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+- 本仓版本：官方三层架构 + 新增「热层/冷层分层预算」「写入闸」「检索痕迹协议 R1–R5」
+  「误报率与漏报率双量化」「自指测试」等章节
+- 逐文件相似度：SKILL.md 与上游 = **0.419**；`references/index-layering.md` 为本地独有
+
+---
+
+## 例外 2：基于官方 skill 的 reference 拆分
+
+### `skills/productivity/tui-widgets/`
+
+- 上游：Hermes Agent 官方 skill `hermes-agent` 的 `references/tui-widgets.md`
+  (MIT License, Copyright (c) 2025 Nous Research)
+- 原始版权与许可条款：**`skills/productivity/tui-widgets/LICENSE.upstream`**
+- 本仓版本：由上游 reference 拆分改编为独立 skill（补 frontmatter 与安装入口）
+- 逐文件相似度：**0.980**（几乎逐字一致，故明确标注来源）
+
+---
+
+## 例外 3：基于第三方 Apache-2.0 skill 移植
+
+### `skills/software-development/skill-eval-lab/`
+
+- 上游：Anthropic 官方 `skill-creator`（`anthropics/skills` 仓库，
+  Apache License 2.0, Copyright 2026 Anthropic, PBC）
+- 原始许可条款：**`skills/software-development/skill-eval-lab/LICENSE.txt`**（Apache-2.0 全文）
+- 本仓版本：评测闭环（触发率 A/B 基线、方差统计、人工审阅报告）移植改编；
+  frontmatter 已标 `license: Apache-2.0`
+- 上游的 `agents/` 与 `eval-viewer/` 目录不在 Hermes skill 的子目录白名单内，未收录
+
+> **许可并存说明**：本仓整体以 MIT 发布，但 `skill-eval-lab` 保留其上游的 Apache-2.0 许可。
+> 两者并存不冲突——Apache-2.0 允许在保留原始声明的前提下再分发。
+
+---
+
+## 例外 4：明确标注的移植
+
+### `skills/software-development/interview-me/`
+
+移植自 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)（MIT），
+SKILL.md 底部有原始移植声明，示例已适配通用业务场景。
+
+---
+
+## 为什么这样处理
+
+MIT 与 Apache-2.0 都允许在**保留版权与许可声明**的前提下再分发与修改。本仓的做法是：
+**保留上游 LICENSE 原文 + 在 SKILL.md 顶部写明扩展范围**，
+不把上游工作说成全新原创。
+
+## 其余 13 个 skill
+
+独立编写。与 Hermes 上游仓库全部 **3313 个** markdown 文件做全量相似度比对
+（5-gram shingle 倒排索引召回候选 + `difflib.SequenceMatcher` 精算，阈值 0.60）：
+**无命中**；SHA1 全等比对：**无命中**。
+
+---
+
+## 运行时依赖
+
+本仓面向 [Hermes Agent](https://github.com/NousResearch/hermes-agent)
+(MIT, Copyright (c) 2025 Nous Research) 运行，依赖其 SKILL.md frontmatter 格式、
+profile 副本机制与技能库目录约定。
+
+## 商标
+
+Hermes、Nous Research、Anthropic、Andrej Karpathy、各模型厂商名称归各自所有者所有。
+本仓为独立项目，与上述任何组织无隶属或背书关系。

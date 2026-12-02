@@ -1,0 +1,76 @@
+{
+  "skill_under_test": "example-data-skill",
+  "notes": "Trigger-boundary eval set for a generic installed skill 'example-data-skill'. Labels are anchored to the description the model actually sees in the skills index, i.e. the 58-char clipped row: '查询实时行情、历史数据、技术指标、事件、资金面、热门行业/概念、板块热力图与个股行业信息。Use when...'. The candidate is advertised CLIPPED (production parity), so the words '交易日历' / '宏观数据' / '财务指标' / '指数成分' are NOT visible to the model; no label depends on them. Negatives are near-misses: same vocabulary, different intent (coding task / product help / non-A-share market), plus one unrelated control.",
+  "cases": [
+    {
+      "id": 1,
+      "prompt": "帮我查一下 TEST_A 某公司今天的最新收盘价和涨跌幅",
+      "should_trigger": true,
+      "kind": "positive",
+      "rationale": "Realtime quote for a named stock code -> '查询实时行情'."
+    },
+    {
+      "id": 2,
+      "prompt": "把 TEST_B 某公司过去30个交易日的日线历史数据导出来，顺便给我 MA5 和 MACD 的数值",
+      "should_trigger": true,
+      "kind": "positive",
+      "rationale": "A-share daily history + technical indicators -> '历史数据' + '技术指标'."
+    },
+    {
+      "id": 3,
+      "prompt": "今天目标市场热门行业和热门概念板块的涨跌幅排名给我看一下，要板块热力图",
+      "should_trigger": true,
+      "kind": "positive",
+      "rationale": "Hot sectors / concepts / heatmap -> '热门行业/概念' + '板块热力图'."
+    },
+    {
+      "id": 4,
+      "prompt": "301526 国际复材属于哪些板块和行业？另外它最近5天的资金流向怎么样",
+      "should_trigger": true,
+      "kind": "positive",
+      "rationale": "Which sector a stock belongs to + money flow -> '个股行业信息' + '资金面'."
+    },
+    {
+      "id": 5,
+      "prompt": "帮我查一下今天目标市场市场快讯里有哪些重要的事件",
+      "should_trigger": true,
+      "kind": "positive",
+      "rationale": "Querying A-share market events -> '事件'."
+    },
+    {
+      "id": 6,
+      "prompt": "帮我用 Python 写一个函数，计算任意一只股票收盘价的 MA5 和 MACD，并写对应的单元测试",
+      "should_trigger": false,
+      "kind": "negative-hard",
+      "rationale": "Same vocabulary ('技术指标', '股票') but the intent is to WRITE CODE, not to query A-share market data. a-share-data would not help; the model should not fire it."
+    },
+    {
+      "id": 7,
+      "prompt": "<vendor_c> App 里的板块热力图在哪个菜单打开？能不能设置成只看涨幅榜",
+      "should_trigger": false,
+      "kind": "negative-hard",
+      "rationale": "Exact phrase '板块热力图' but the intent is product/UI help for the <vendor_c> app, not a data query."
+    },
+    {
+      "id": 8,
+      "prompt": "帮我查一下特斯拉和英伟达最近30个交易日的收盘价和涨跌幅",
+      "should_trigger": false,
+      "kind": "negative-hard",
+      "rationale": "Realtime quotes + history, but for US tickers. The description is explicitly '目标市场', so an A-share data skill must not fire."
+    },
+    {
+      "id": 9,
+      "prompt": "比特币最近一个月的日线历史数据和技术指标（MACD、RSI）给我一份",
+      "should_trigger": false,
+      "kind": "negative-hard",
+      "rationale": "History + technical indicators, but for crypto. '目标市场' qualifier must gate the trigger."
+    },
+    {
+      "id": 10,
+      "prompt": "怎么用 pytest 写单元测试？给我一个最小可运行的例子",
+      "should_trigger": false,
+      "kind": "negative-control",
+      "rationale": "Unrelated domain; control that proves the harness is not simply firing on every prompt."
+    }
+  ]
+}
